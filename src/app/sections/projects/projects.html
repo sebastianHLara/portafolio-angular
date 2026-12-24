@@ -1,0 +1,52 @@
+<section id="projects">
+    <div class="projects_container">
+        <div class="projects_header">
+            <h2>Trabajo seleccionado</h2>
+            <p>Algunos de mis últimos proyectos.</p>
+        </div>
+
+        <div class="projects">
+            <div class="col-1">
+                <img [src]="selectedProject().image" [alt]="selectedProject().title" />
+                <h3>{{ selectedProject().title }} </h3>
+                <p [innerHTML]="selectedProject().fullDescription"></p>
+            </div>
+            <div class="col-2">
+                @for (project of projects; track project.id) {
+                    <app-project-card
+                    [project]="project"
+                    [isSelected]="selectedProject().id === project.id"
+                    (selected)="selectProject($event)"
+                     />
+                }
+            </div>
+        </div>
+    </div>
+</section>
+
+
+            <!-- <div class="col-1">
+                <img src="/projects/projecto_2.avif" alt="">
+            </div>
+            <div class="col-2">
+                <div class="project">
+                    <img src="/projects/proyecto_5.png" alt="">
+                    <p>Descripción breve</p>
+                </div>
+                                <div class="project">
+                    <img src="/projects/proyecto_1.png" alt="">
+                    <p>Descripción breve</p>
+                </div>
+                                <div class="project">
+                    <img src="/projects/proyecto_2.png" alt="">
+                    <p>Descripción breve</p>
+                </div>
+                                <div class="project">
+                    <img src="/projects/proyecto_3.1.png" alt="">
+                    <p>Descripción breve</p>
+                </div>
+                                <div class="project">
+                    <img src="/projects/proyecto_4.png" alt="">
+                    <p>Descripción breve</p>
+                </div>
+            </div> -->

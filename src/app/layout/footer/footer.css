@@ -1,0 +1,28 @@
+footer {
+    
+    border-top: 1px solid var(--border-subtle);
+    
+    .footer_container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+        background: var(--bg-primary);
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+
+        p {
+            font-size: .9rem;
+        }
+        .redes {
+            display: flex;
+            gap: 5px;
+            i {
+            font-size: 1.4rem;
+        }
+        }
+    }
+}

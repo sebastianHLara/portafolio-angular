@@ -1,0 +1,9 @@
+<article
+    class="project-card"
+    [class.active]="isSelected()"
+    (click)="onSelect()"
+>
+    <img [src]="project().image" [alt]="project().title" />
+    <p>{{ project().shortDescription }}</p>
+
+</article>

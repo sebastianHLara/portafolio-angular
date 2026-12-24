@@ -1,0 +1,75 @@
+section {
+    background: var(--bg-secondary);
+    
+    .hero_container {
+        max-width: var(--max-width);
+        margin: 0 auto;
+    
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        gap: 1.25rem;
+       
+        #oficio {
+            color: var(--text-muted);
+            font-size: clamp(.7rem, 2vw, .9rem);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+    
+
+        }
+        h1 {
+            color: var(--text-primary);
+            font-size: clamp(2.75rem, 8vw, 6rem);
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            text-align: center;
+        }
+        #h1_decoration {
+            color: var(--text-muted);
+        }
+        p {
+            font-size: 1.25rem;
+            text-align: center;
+            font-weight: 300;
+        }
+        .botones_container {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            .btn {  
+                display: inline-flex;
+                align-items: center;
+                color: black;
+                font-family: "inter";
+                font-size: 1rem;
+                font-weight: 500;
+                text-decoration: none;
+
+                padding: 01rem 1.5rem;
+                border-radius: 0.5rem;
+                border: 1px solid var(--border-subtle);
+                
+                transition: all 0.2s ease;
+                &:hover {
+                    background: var(--bg-secondary);
+                    letter-spacing: 5%;
+                }
+                &:active {
+                    transform: scale(.98);
+                }
+            }
+        #btn_proyectos {
+            background: #000;
+            color: var(--bg-primary);
+            &:hover {
+                background: #27272a;
+            }
+        }
+        }
+        .redes_container {
+            display: flex;
+        }
+    }
+}
