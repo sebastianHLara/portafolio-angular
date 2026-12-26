@@ -20,9 +20,17 @@ footer {
         .redes {
             display: flex;
             gap: 5px;
-            i {
-            font-size: 1.4rem;
-        }
+            a {
+                color: var(--text-muted);
+                cursor: pointer;
+                text-decoration: none;
+                &:hover {
+                    color:  var(--text-primary);
+                }
+                i {
+                    font-size: 1.3rem;
+                }
+            }
         }
     }
 }

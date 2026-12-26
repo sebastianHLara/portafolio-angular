@@ -8,7 +8,7 @@ section {
         display: flex;
         align-items: center;
         flex-direction: column;
-        gap: 1.25rem;
+        gap: 2.5rem;
        
         #oficio {
             color: var(--text-muted);
@@ -54,7 +54,7 @@ section {
                 transition: all 0.2s ease;
                 &:hover {
                     background: var(--bg-secondary);
-                    letter-spacing: 5%;
+                    
                 }
                 &:active {
                     transform: scale(.98);
@@ -67,9 +67,38 @@ section {
                 background: #27272a;
             }
         }
+         .btn_contact:hover {
+            border: 1px solid var(--text-primary);
+        }
+
         }
         .redes_container {
             display: flex;
+            gap: 10px;
+            font-size: 1.8rem;
+            a {
+                color: var(--text-muted);
+                cursor: pointer;
+                text-decoration: none;
+                &:hover {
+                    color:  var(--text-primary);
+                }
+            }
+            .btn-wh {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            background: transparent;
+            border: none;
+            padding: 0;
+            font-size: inherit;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.2s ease;
+            &:hover {
+                color: var(--text-primary);
+            }
+        }
         }
     }
 }
