@@ -1,13 +1,13 @@
 <section id="contact">
     <div class="contact_container">
         <div class="contact_header">
-             <h2>¿Platicamos?</h2>
+            <h2>¿Platicamos?</h2>
             <p>Actualmente busco un lugar para realizar mis prácticas profesionales en desarrollo web. Si tu equipo tiene una vacante o te gustaría revisar mi perfil, escríbeme.</p>
         </div>
         <div class="contact_buttons">
             <button type="button" (click)="copyEmail()" class="btn_action">
                 <i class="ph" [class.ph-copy]="!copied()" [class.ph-check]="copied()"></i>
-                 {{ copied() ? '¡Correo copiado!' : 'Copiar correo' }}
+                {{ copied() ? '¡Correo copiado!' : 'Copiar correo' }}
             </button>
             <button type="button" (click)="openWhatsApp()" class="btn_action btn_wahtsapp">
                 <i class="ph ph-whatsapp-logo"></i>
@@ -16,35 +16,36 @@
         </div>
         <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="contact_form" novalidate>
             <div class="form_group">
-
-                <label for="name">Nomnbre</label>
+                <label for="name">Nombre</label>
                 <input id="name" type="text" formControlName="name" placeholder="Tu nombre">
                 @if (contactForm.controls.name.touched && contactForm.controls.name.invalid) {
-                <span class="error">Ingresa tu nombre.</span>
+                    <span class="error">Ingresa tu nombre.</span>
                 }
             </div>
             <div class="form_group">
                 <label for="email">Correo electrónico</label>
-                <input type="text" id="email" formControlName="email" placeholder="nombre@correo.com">
+                <input type="email" id="email" formControlName="email" placeholder="nombre@correo.com">
                 @if (contactForm.controls.email.touched && contactForm.controls.email.invalid) {
                     <span class="error">Ingresa un correo válido.</span>
                 }
             </div>
             <div class="form_group">
                 <label for="message">Mensaje</label>
-                <textarea formControlName="message" id="message" rows="4" placeholder="Cuentáme sobre tu proyecto o propuesta..." ></textarea>
+                <textarea formControlName="message" id="message" rows="4" placeholder="Cuéntame sobre la vacante o propuesta..."></textarea>
                 @if (contactForm.controls.message.touched && contactForm.controls.message.invalid) {
-                <span class="error">Escribe un mensaje de al menos 10 caracteres.</span>
+                    <span class="error">Escribe un mensaje de al menos 10 caracteres.</span>
                 }
             </div>
-            <button type="submit" class="btn_submit">
-                Enviar mensaje
+            <button type="submit" class="btn_submit" [disabled]="isSending()">
+                {{ isSending() ? 'Enviando...' : 'Enviar mensaje' }}
                 <i class="ph ph-paper-plane-tilt"></i>
             </button>
             @if (isSubmitted()) {
                 <p class="success_msg">¡Mensaje enviado! Me pondré en contacto pronto.</p>
             }
+            @if (errorMsg()) {
+                <p class="error">{{ errorMsg() }}</p>
+            }
         </form>
     </div>
 </section>
-
